@@ -42,6 +42,11 @@ def main():
     os.makedirs(os.path.dirname(DESTINATION), exist_ok=True)
     with open(DESTINATION, "wb") as handle:
         handle.write(data)
+    with open(DESTINATION, "rb") as handle:
+        written = handle.read()
+    if hashlib.sha256(written).hexdigest() != hashlib.sha256(data).hexdigest():
+        raise SystemExit("copy verification failed: /output/entry.png "
+                         "does not match entry.png")
     digest = hashlib.sha256(data).hexdigest()
     print("wrote %s (%d bytes, sha256 %s)" % (DESTINATION, len(data), digest))
     return 0
